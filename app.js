@@ -127,12 +127,12 @@ btnApagarCamara.addEventListener('click', () => {
     actualizarMensajeEstado('Cámara apagada. Sensor liberado.')
 })
 
-function verificarEntornoIOS() {
-    const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
-    const estaInstalada = window.navigator.standalone === true ||
-                          window.matchMedia('(display-mode: standalone)').matches
+function verificarInstalacionManual() {
+    const soportaPromptInstalacion = 'onbeforeinstallprompt' in window
+    const estaInstalada = window.matchMedia('(display-mode: standalone)').matches ||
+                          window.navigator.standalone === true
 
-    if (esIOS && !estaInstalada) {
+    if (!soportaPromptInstalacion && !estaInstalada) {
         if (instruccionesIos) instruccionesIos.hidden = false
     }
 }
@@ -180,6 +180,6 @@ function registrarServiceWorker() {
 }
 
 configurarInstalacionAndroid()
-verificarEntornoIOS()
+verificarInstalacionManual()
 registrarServiceWorker()
 pintarVisorApagado()
